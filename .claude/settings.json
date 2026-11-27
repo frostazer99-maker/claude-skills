@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "L=\"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\"; [ ! -f \"$L\" ] || sh \"$L\" hook",
+            "timeout": 60,
+            "statusMessage": "Preparing build session"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "L=\"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\"; [ ! -f \"$L\" ] || sh \"$L\" hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "L=\"$CLAUDE_PROJECT_DIR/.claude/skills/impeccable/scripts/impeccable\"; [ ! -f \"$L\" ] || sh \"$L\" hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
+      }
+    ]
+  }
+}
